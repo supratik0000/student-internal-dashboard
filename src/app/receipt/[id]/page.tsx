@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth";
-import { canViewStudentFees } from "@/lib/fees";
+import { canViewStudentFees } from "@/lib/domain/fees";
 import { getCentre, getReceipt } from "@/lib/queries";
 import { formatDate, formatINR } from "@/lib/format";
 import { Card } from "@/components/ui/card";

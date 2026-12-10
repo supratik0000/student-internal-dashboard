@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { GraduationCap, UserRound } from "lucide-react";
 import { formatDate } from "@/lib/format";
-import type { IdCardData } from "@/lib/id-card";
+import type { IdCardData } from "@/lib/domain/id-card";
 
 // The whole card design lives in this file. To match a sample card, change IdCardFront and
 // IdCardBack; the pages and the data stay as they are. Sizes are in mm and pt so the card comes

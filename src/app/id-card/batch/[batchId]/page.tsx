@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { branchScope, canAccessBranch } from "@/lib/access";
 import { requireAdmin } from "@/lib/auth";
-import { getCardBatch, listBatchCards } from "@/lib/id-card";
+import { getCardBatch, listBatchCards } from "@/lib/domain/id-card";
 import { IdCard } from "@/components/documents/id-card";
 import { PrintShell, PrintSkeleton } from "@/components/documents/print-shell";
 import { Card } from "@/components/ui/card";

@@ -6,7 +6,7 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { requireUser } from "@/lib/auth";
 import { getTeacherByUserId } from "@/lib/queries";
-import { syncDemoStatus } from "@/lib/student";
+import { syncDemoStatus } from "@/lib/domain/student";
 import { formFields, optionalText } from "@/lib/validation";
 
 const markDemoSchema = z.object({

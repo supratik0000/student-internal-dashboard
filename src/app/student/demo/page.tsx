@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { canBookDemo, requireOnboardedStudent } from "@/lib/student";
+import { canBookDemo, requireOnboardedStudent } from "@/lib/domain/student";
 import { getCentre, getStudentDetail, getVisitDetails, listCoursesForSignup, listDemos } from "@/lib/queries";
 import { DEFAULT_DEMO_SLOTS } from "@/lib/constants";
 import { formatDateTime, formatINR, todayIST } from "@/lib/format";
-import { addMonths } from "@/lib/codes";
+import { addMonths } from "@/lib/domain/codes";
 import { chooseMode } from "../actions";
 import { Card } from "@/components/ui/card";
 import { Button, LinkButton } from "@/components/ui/button";

@@ -6,6 +6,7 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { canAccessBranch } from "@/lib/access";
 import { ADMIN_ROLES, type CurrentUser } from "@/lib/auth";
+import { appUrl } from "@/lib/env";
 import { todayIST } from "@/lib/format";
 import { PAGE_SIZE, pageOffset } from "@/lib/pagination";
 import { getCentre, getCurrentSession } from "@/lib/queries";
@@ -77,7 +78,7 @@ export function isLocalOrigin(origin: string) {
 // The address printed into QR codes. A local APP_URL is skipped because a phone can't open it,
 // and the address this page was opened on is at least as good.
 export async function appOrigin() {
-  const configured = process.env.APP_URL?.trim() ?? "";
+  const configured = appUrl();
   if (/^https?:\/\//.test(configured) && URL.canParse(configured) && !isLocalOrigin(configured)) {
     return new URL(configured).origin;
   }

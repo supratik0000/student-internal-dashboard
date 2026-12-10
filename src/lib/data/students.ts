@@ -256,6 +256,15 @@ export async function listBatchChoices(branchId?: string) {
     .orderBy(asc(s.courses.name), asc(s.batches.name));
 }
 
+// For the sign-up profile step: the login's email, and whether a parent is linked yet.
+export async function getSignupContact(student: { id: string; userId: string }) {
+  const [[user], parents] = await Promise.all([
+    db.select({ email: s.users.email }).from(s.users).where(eq(s.users.id, student.userId)),
+    db.select({ id: s.studentParents.parentId }).from(s.studentParents).where(eq(s.studentParents.studentId, student.id)).limit(1),
+  ]);
+  return { email: user?.email ?? null, hasParent: parents.length > 0 };
+}
+
 // Where a student should come for offline classes: their branch, or else the centre.
 export async function getVisitDetails(branchId: string | null) {
   const [[centre], [branch]] = await Promise.all([

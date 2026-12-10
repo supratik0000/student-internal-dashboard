@@ -7,7 +7,7 @@ import { Field, FormMessage, Input } from "@/components/ui/form";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Table, TBody, Td, Th, Tr } from "@/components/ui/table";
 import { confirmImport, previewImport } from "./actions";
-import type { ImportKind, ImportPreview, ImportResult, RowNote } from "./import-types";
+import type { ImportKind, ImportPreview, ImportResult, RowNote } from "@/lib/domain/imports/types";
 
 const NOUN: Record<ImportKind, string> = { students: "student", fees: "fee record" };
 

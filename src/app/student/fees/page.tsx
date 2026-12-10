@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { requireOnboardedStudent } from "@/lib/student";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 import { getCentre, listDuesForStudent } from "@/lib/queries";
 import { formatINR } from "@/lib/format";
 import { Card, CardHeader, StatCard } from "@/components/ui/card";

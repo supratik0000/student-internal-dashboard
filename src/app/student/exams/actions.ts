@@ -6,7 +6,7 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { attemptEndsAt, finishWrittenAttempt, getVisibleMockTest, gradeAttempt, listMockQuestions, mockState } from "@/lib/data/mock-tests";
 import { deleteUploadsById, fileIdFromUrl, saveUpload, UploadError } from "@/lib/files";
-import { requireOnboardedStudent } from "@/lib/student";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 
 // Answers may still arrive a little after the clock runs out, from a slow connection.
 const GRACE_MS = 30_000;

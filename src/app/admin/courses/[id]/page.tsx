@@ -8,7 +8,7 @@ import { branchScope } from "@/lib/access";
 import { ADMIN_ROLES, requireUser } from "@/lib/auth";
 import { countBatches, countCourseRecords, getCourse, listCourseFeePlans, listSubjects } from "@/lib/queries";
 import { formatINR } from "@/lib/format";
-import { ActionButton } from "../action-button";
+import { ActionButton } from "@/components/ui/action-button";
 import { deleteCourse, setCourseActive, setFeePlanActive } from "../actions";
 import { AddSubjectForm, CourseForm, FeePlanForm, SubjectRow } from "../forms";
 import { planSummary } from "../plan-summary";

@@ -7,10 +7,10 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { reassignPapersOf } from "@/lib/data/paper-checking";
 import { branchScope, canAccessBranch } from "@/lib/access";
-import { requireAdmin, requireUser, type CurrentUser } from "@/lib/auth";
+import { requireAdmin, requireSuperAdmin, type CurrentUser } from "@/lib/auth";
 import { hashPassword } from "@/lib/password";
-import { closeResetRequests, listResetRequests } from "@/lib/password-reset";
-import { parentsInOtherBranches } from "@/lib/student";
+import { closeResetRequests, listResetRequests } from "@/lib/domain/password-reset";
+import { parentsInOtherBranches } from "@/lib/domain/student";
 import {
   fieldErrors,
   formFields,
@@ -23,7 +23,7 @@ import {
   uuid,
   type FormState,
 } from "@/lib/validation";
-import { isStaffRole, STAFF_ROLES, type StaffRole } from "./data";
+import { isStaffRole, STAFF_ROLES, type StaffRole } from "@/lib/data/staff";
 
 const SAVE_FAILED = "Could not save. This mobile number or email may already be in use.";
 
@@ -87,7 +87,7 @@ async function findProblems(
 }
 
 export async function createStaff(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireUser(["super_admin"]);
+  await requireSuperAdmin();
   const parsed = createStaffSchema.safeParse(formFields(formData));
   if (!parsed.success) return fieldErrors(parsed.error, formData);
   const d = parsed.data;
@@ -132,7 +132,7 @@ export async function createStaff(_prev: FormState, formData: FormData): Promise
 }
 
 export async function updateStaff(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireUser(["super_admin"]);
+  await requireSuperAdmin();
   const parsed = updateStaffSchema.safeParse(formFields(formData));
   if (!parsed.success) return fieldErrors(parsed.error, formData);
   const d = parsed.data;

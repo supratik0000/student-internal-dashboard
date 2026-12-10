@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/auth";
-import { addTemplate, excelResponse, newWorkbook } from "@/lib/excel";
-import { FEE_COLUMNS, FEE_NOTES, FEE_SHEET } from "../../import-fees";
+import { addTemplate, excelResponse, newWorkbook } from "@/lib/domain/excel";
+import { FEE_COLUMNS, FEE_NOTES, FEE_SHEET } from "@/lib/domain/imports/fees";
 
 export async function GET() {
   await requireAdmin();

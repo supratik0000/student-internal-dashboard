@@ -7,7 +7,7 @@ import { z } from "zod";
 import { canAccessBranch } from "@/lib/access";
 import { ADMIN_ROLES, requireUser } from "@/lib/auth";
 import { countBatchRecords, getBatch } from "@/lib/queries";
-import { ActionButton } from "../../action-button";
+import { ActionButton } from "@/components/ui/action-button";
 import { deleteBatch, setBatchActive } from "../../actions";
 import { batchFormOptions } from "../../batch-options";
 import { BatchForm } from "../../forms";

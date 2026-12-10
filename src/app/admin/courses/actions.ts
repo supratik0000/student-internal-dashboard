@@ -6,7 +6,7 @@ import { and, eq, isNull, ne, sql, type AnyColumn } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { branchScope, canAccessBranch } from "@/lib/access";
-import { requireAdmin, requireUser, type CurrentUser } from "@/lib/auth";
+import { requireAdmin, requireSuperAdmin, type CurrentUser } from "@/lib/auth";
 import { countBatchRecords, countCourseRecords, getBatch, listTeachers } from "@/lib/queries";
 import {
   fieldErrors,
@@ -19,11 +19,10 @@ import {
   uuid,
   type FormState,
 } from "@/lib/validation";
-import { DAYS } from "./form-helpers";
+import { DAYS } from "@/lib/form-helpers";
 
 // Courses, subjects and fee plans are shared by every branch, so only the super admin
-// changes them. A branch admin manages the batches of their own branch.
-const requireCatalogAdmin = () => requireUser(["super_admin"]);
+// changes them (requireSuperAdmin). A branch admin manages the batches of their own branch.
 
 const blank = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
 const sameName = (column: AnyColumn, name: string) => sql`lower(${column}) = lower(${name})`;
@@ -68,7 +67,7 @@ function splitNames(text: string | undefined) {
 }
 
 export async function createCourse(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireCatalogAdmin();
+  await requireSuperAdmin();
   const parsed = newCourseSchema.safeParse(formFields(formData));
   if (!parsed.success) return fieldErrors(parsed.error, formData);
   const { subjects, ...course } = parsed.data;
@@ -101,7 +100,7 @@ export async function createCourse(_prev: FormState, formData: FormData): Promis
 }
 
 export async function updateCourse(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireCatalogAdmin();
+  await requireSuperAdmin();
   const parsed = courseSchema.safeParse(formFields(formData));
   if (!parsed.success) return fieldErrors(parsed.error, formData);
   const { id, ...course } = parsed.data;
@@ -130,7 +129,7 @@ export async function updateCourse(_prev: FormState, formData: FormData): Promis
 const switchSchema = z.object({ id: uuid, active: z.enum(["true", "false"]).transform((v) => v === "true") });
 
 export async function setCourseActive(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireCatalogAdmin();
+  await requireSuperAdmin();
   const parsed = switchSchema.safeParse(formFields(formData));
   if (!parsed.success) return { ok: false, message: "Course not found." };
   try {
@@ -143,7 +142,7 @@ export async function setCourseActive(_prev: FormState, formData: FormData): Pro
 }
 
 export async function deleteCourse(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireCatalogAdmin();
+  await requireSuperAdmin();
   const id = uuid.safeParse(formData.get("id"));
   if (!id.success) return { ok: false, message: "Course not found." };
   if (await countCourseRecords(id.data)) {
@@ -164,7 +163,7 @@ export async function deleteCourse(_prev: FormState, formData: FormData): Promis
 const subjectName = z.string().trim().min(1, "Enter the subject name").max(80, "Keep the name under 80 characters");
 
 export async function addSubjects(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireCatalogAdmin();
+  await requireSuperAdmin();
   const parsed = z.object({ courseId: uuid, names: z.string().trim().min(1, "Enter a subject name") }).safeParse(formFields(formData));
   if (!parsed.success) return fieldErrors(parsed.error, formData);
   const { courseId, names } = parsed.data;
@@ -188,7 +187,7 @@ export async function addSubjects(_prev: FormState, formData: FormData): Promise
 }
 
 export async function renameSubject(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireCatalogAdmin();
+  await requireSuperAdmin();
   const parsed = z.object({ id: uuid, name: subjectName }).safeParse(formFields(formData));
   if (!parsed.success) return fieldErrors(parsed.error, formData);
   const { id, name } = parsed.data;
@@ -212,7 +211,7 @@ export async function renameSubject(_prev: FormState, formData: FormData): Promi
 }
 
 export async function deleteSubject(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireCatalogAdmin();
+  await requireSuperAdmin();
   const id = uuid.safeParse(formData.get("id"));
   if (!id.success) return { ok: false, message: "Subject not found." };
   // A test keeps its marks but would lose its subject, so these stay until the tests go.
@@ -272,7 +271,7 @@ async function planNameTaken(courseId: string, name: string, exceptId?: string) 
 }
 
 export async function createFeePlan(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireCatalogAdmin();
+  await requireSuperAdmin();
   const parsed = feePlanSchema.safeParse(formFields(formData));
   if (!parsed.success) return fieldErrors(parsed.error, formData);
   const plan = parsed.data;
@@ -288,7 +287,7 @@ export async function createFeePlan(_prev: FormState, formData: FormData): Promi
 }
 
 export async function updateFeePlan(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireCatalogAdmin();
+  await requireSuperAdmin();
   const id = uuid.safeParse(formData.get("id"));
   if (!id.success) return refused(formData, "Fee plan not found.");
   const parsed = feePlanSchema.safeParse(formFields(formData));
@@ -311,7 +310,7 @@ export async function updateFeePlan(_prev: FormState, formData: FormData): Promi
 }
 
 export async function setFeePlanActive(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireCatalogAdmin();
+  await requireSuperAdmin();
   const parsed = switchSchema.safeParse(formFields(formData));
   if (!parsed.success) return { ok: false, message: "Fee plan not found." };
   try {

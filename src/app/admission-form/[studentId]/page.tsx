@@ -6,7 +6,7 @@ import { canAccessBranch } from "@/lib/access";
 import { requireAdmin } from "@/lib/auth";
 import { AdmissionForm } from "@/components/documents/admission-form";
 import { PrintShell, PrintSkeleton } from "@/components/documents/print-shell";
-import { getAdmissionForm } from "../data";
+import { getAdmissionForm } from "@/lib/data/admission-form";
 
 export const metadata: Metadata = { title: "Admission form" };
 

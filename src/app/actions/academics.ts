@@ -5,19 +5,17 @@ import { redirect } from "next/navigation";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema as s } from "@/db";
-import { ADMIN_ROLES, requireUser, type CurrentUser } from "@/lib/auth";
-import type { Tx } from "@/lib/codes";
+import { requireStaff, type CurrentUser } from "@/lib/auth";
+import type { Tx } from "@/lib/domain/codes";
 import { canManageBatch, canManageMaterial, canTargetCourse, getMaterial, getTest, listAttendanceRoster, listTestMarks } from "@/lib/data/academics";
 import { deleteUpload, saveUpload, UploadError } from "@/lib/files";
 import { formatDate, todayIST } from "@/lib/format";
 import { enqueueAbsenceAlerts } from "@/lib/notifications";
 import { fieldErrors, formFields, optionalUuid, submittedValues, uuid, type FormState } from "@/lib/validation";
-import { formatMarks, targetField, type Target } from "./helpers";
+import { formatMarks, targetField, type Target } from "@/components/academics/helpers";
 
-// Teachers and admins share these. A teacher is held to their own batches and a branch
-// admin to their branch by canManageBatch, so the form values are never trusted for that.
-
-const requireStaff = () => requireUser(["teacher", ...ADMIN_ROLES]);
+// Teachers and admins share these (requireStaff). A teacher is held to their own batches and
+// a branch admin to their branch by canManageBatch, so the form values are never trusted for that.
 
 const staffHome = (user: CurrentUser) => (user.role === "teacher" ? "/teacher" : "/admin");
 

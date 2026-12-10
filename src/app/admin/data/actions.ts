@@ -3,12 +3,12 @@
 import { refresh } from "next/cache";
 import { z } from "zod";
 import { requireAdmin, type CurrentUser } from "@/lib/auth";
-import { ExcelError, readImportSheet, type ImportColumn, type SheetRow } from "@/lib/excel";
-import { errorState } from "@/lib/student";
+import { ExcelError, readImportSheet, type ImportColumn, type SheetRow } from "@/lib/domain/excel";
+import { errorState } from "@/lib/domain/student";
 import { fieldErrors, formFields } from "@/lib/validation";
-import { checkFees, FEE_COLUMNS, FEE_SHEET, saveFees } from "./import-fees";
-import { checkStudents, saveStudents, STUDENT_COLUMNS, STUDENT_SHEET } from "./import-students";
-import type { Checked, ImportKind, ImportResult, ImportState } from "./import-types";
+import { checkFees, FEE_COLUMNS, FEE_SHEET, saveFees } from "@/lib/domain/imports/fees";
+import { checkStudents, saveStudents, STUDENT_COLUMNS, STUDENT_SHEET } from "@/lib/domain/imports/students";
+import type { Checked, ImportKind, ImportResult, ImportState } from "@/lib/domain/imports/types";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 

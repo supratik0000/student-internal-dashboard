@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { listMaterialsForStudent } from "@/lib/queries";
 import { formatDateTime } from "@/lib/format";
 import { PAGE_SIZE, parsePage } from "@/lib/pagination";
-import { requireOnboardedStudent } from "@/lib/student";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 import { MaterialLinks, MaterialTarget } from "@/components/academics/materials-screen";
 import { Card } from "@/components/ui/card";
 import { EmptyState, PageHeader, PageSkeleton } from "@/components/ui/misc";

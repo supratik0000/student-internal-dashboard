@@ -9,7 +9,7 @@ import { closeExpiredSittings, getMockTest, listMockQuestions, listMockResults, 
 import { formatDateTime } from "@/lib/format";
 import { uuid } from "@/lib/validation";
 import { cn } from "@/lib/cn";
-import { ActionButton } from "@/app/admin/courses/action-button";
+import { ActionButton } from "@/components/ui/action-button";
 import { deleteMockQuestion, deleteMockTest, removeQuestionPaper, setMockPublished } from "../actions";
 import { ImportQuestionsForm, MockTestForm, QuestionForm, QuestionPaperForm, WrittenQuestionForm } from "../forms";
 import { mockTargets } from "../targets";

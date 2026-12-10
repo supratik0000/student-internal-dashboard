@@ -7,9 +7,9 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { assertStudentAccess, branchScope, canAccessBranch } from "@/lib/access";
 import { requireAdmin, type CurrentUser } from "@/lib/auth";
-import { nextReceiptNo } from "@/lib/codes";
-import { activateStudent, EnrollError, enrollWithPlan } from "@/lib/enrollment";
-import { applyLateFees } from "@/lib/fees";
+import { nextReceiptNo } from "@/lib/domain/codes";
+import { activateStudent, EnrollError, enrollWithPlan } from "@/lib/domain/enrollment";
+import { applyLateFees } from "@/lib/domain/fees";
 import { todayIST } from "@/lib/format";
 import {
   fieldErrors,

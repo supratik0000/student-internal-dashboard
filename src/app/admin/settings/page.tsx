@@ -5,7 +5,7 @@ import { ADMIN_ROLES, requireUser } from "@/lib/auth";
 import { getCentre, listBranches, listSessions } from "@/lib/queries";
 import { formatDate, todayIST } from "@/lib/format";
 import { deleteSession, removeCentreLogo, setBranchActive, setCurrentSession } from "./actions";
-import { ActionButton } from "@/app/admin/courses/action-button";
+import { ActionButton } from "@/components/ui/action-button";
 import { logoSrc } from "@/components/shell/centre-brand";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

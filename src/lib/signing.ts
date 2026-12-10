@@ -1,8 +1,9 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { appSecret } from "@/lib/env";
 
 function mac(payload: string) {
-  const secret = process.env.APP_SECRET;
+  const secret = appSecret();
   if (!secret) throw new Error("APP_SECRET is missing from .env");
   return createHmac("sha256", secret).update(payload).digest().subarray(0, 16);
 }

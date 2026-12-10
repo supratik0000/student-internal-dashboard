@@ -1,4 +1,4 @@
-import { requireOnboardedStudent } from "@/lib/student";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 import { NoticesScreen } from "./notice-list";
 import type { SearchParams } from "./helpers";
 

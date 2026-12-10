@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, randomInt, timingSafeEqual } from "node:crypto";
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
-import type { Tx } from "@/lib/codes";
+import type { Tx } from "@/lib/domain/codes";
 import { connectionStatus, sendEmail, sendSmsCode, sendWhatsAppCode, smsConnected } from "@/lib/notifications/senders";
 
 export const CODE_MINUTES = 10;

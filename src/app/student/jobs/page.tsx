@@ -6,7 +6,7 @@ import { setJobInterest } from "../actions";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
 import { PAGE_SIZE, parsePage } from "@/lib/pagination";
-import { requireOnboardedStudent } from "@/lib/student";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 import { Card } from "@/components/ui/card";
 import { Badge, StatusBadge } from "@/components/ui/badge";
 import { EmptyState, PageHeader, PageSkeleton } from "@/components/ui/misc";

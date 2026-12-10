@@ -1,5 +1,6 @@
 import "server-only";
 import type { Transporter } from "nodemailer";
+import { senderSetting as setting } from "@/lib/env";
 
 export type LiveChannel = "email" | "whatsapp";
 
@@ -7,10 +8,6 @@ export type LiveChannel = "email" | "whatsapp";
 const TIMEOUT_MS = 15_000;
 
 const DEFAULT_WHATSAPP_VERSION = "v23.0";
-
-function setting(name: string) {
-  return process.env[name]?.trim() || undefined;
-}
 
 export function connectionStatus(): Record<LiveChannel, boolean> {
   return {

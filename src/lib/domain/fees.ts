@@ -3,7 +3,7 @@ import { and, eq, inArray, isNull, lt, ne, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { canAccessBranch } from "@/lib/access";
 import type { CurrentUser } from "@/lib/auth";
-import { addDays } from "@/lib/codes";
+import { addDays } from "@/lib/domain/codes";
 import { todayIST } from "@/lib/format";
 
 // Adds the centre's late fee to overdue dues and returns how many changed. Pass a

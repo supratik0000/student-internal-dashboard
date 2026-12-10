@@ -1,6 +1,6 @@
 import { KeyRound } from "lucide-react";
 import type { CurrentUser } from "@/lib/auth";
-import { CHANNEL_LABELS, type ResetRequest } from "@/lib/password-reset";
+import { CHANNEL_LABELS, type ResetRequest } from "@/lib/domain/password-reset";
 import { formatDateTime, titleCase } from "@/lib/format";
 import { dismissResetRequest } from "@/app/admin/staff/actions";
 import { Badge } from "@/components/ui/badge";

@@ -2,7 +2,7 @@
 
 import { useActionState, useId, useState } from "react";
 import { createMockTest, importMockQuestions, moveTestPaper, saveMockQuestion, updateMockTest, uploadQuestionPaper } from "./actions";
-import { filler } from "@/app/admin/courses/form-helpers";
+import { filler } from "@/lib/form-helpers";
 import { Field, FormMessage, Input, Select, Textarea } from "@/components/ui/form";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { useResetOnSuccess } from "@/components/ui/use-reset-on-success";

@@ -1,3 +1,7 @@
+OUT OF DATE - kept for history only.
+Written on 31 October 2026, before most of these gaps were closed. For current
+status see docs/Checklist_Status.txt.
+
 AUDIT GAPS (everything not fully built)
 
 [partial] 1. Centre details > address: The address saves, can be changed and shows in the public home page footer. But it appears nowhere after login. A student who books an offline demo is told to visit the centre and is not given the address, and no menu in the student, parent or teacher area links back to the public page.

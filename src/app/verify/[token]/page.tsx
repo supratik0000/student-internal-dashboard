@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { ClockAlert, ShieldCheck, ShieldX } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
-import { checkCard } from "@/lib/id-card";
+import { checkCard } from "@/lib/domain/id-card";
 import { Card } from "@/components/ui/card";
 import { DescriptionList, Skeleton } from "@/components/ui/misc";
 

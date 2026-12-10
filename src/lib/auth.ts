@@ -126,6 +126,14 @@ export async function requireUser(roles?: Role[]): Promise<CurrentUser> {
 
 export const requireAdmin = () => requireUser(ADMIN_ROLES);
 
+// Settings, staff, courses, subjects, fee plans and mock tests reach every branch,
+// so only the super admin changes them. A branch admin manages their own branch's batches.
+export const requireSuperAdmin = () => requireUser(["super_admin"]);
+
+// Teachers and admins share attendance, tests, marks and study material. Which batches a
+// teacher or branch admin may touch is checked separately (canManageBatch).
+export const requireStaff = () => requireUser(["teacher", ...ADMIN_ROLES]);
+
 // Limits kept in the login_attempts table. The key is a mobile number for logins
 // and "ip:<address>" for sign-ups.
 export const LOGIN_LIMIT = { max: 5, minutes: 15 };

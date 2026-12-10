@@ -2,8 +2,8 @@ import { and, asc, eq, isNull, or } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { branchScope } from "@/lib/access";
 import { requireAdmin } from "@/lib/auth";
-import { addTemplate, excelResponse, newWorkbook } from "@/lib/excel";
-import { STUDENT_COLUMNS, STUDENT_NOTES, STUDENT_SHEET } from "../../import-students";
+import { addTemplate, excelResponse, newWorkbook } from "@/lib/domain/excel";
+import { STUDENT_COLUMNS, STUDENT_NOTES, STUDENT_SHEET } from "@/lib/domain/imports/students";
 
 export async function GET() {
   const admin = await requireAdmin();

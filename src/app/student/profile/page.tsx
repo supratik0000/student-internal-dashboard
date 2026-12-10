@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { requireOnboardedStudent, isEarlyStatus } from "@/lib/student";
+import { requireOnboardedStudent, isEarlyStatus } from "@/lib/domain/student";
 import { getStudentDetail, listCoursesForSignup } from "@/lib/queries";
 import { formatDate, todayIST } from "@/lib/format";
 import { chooseMode, removeMyParent } from "../actions";

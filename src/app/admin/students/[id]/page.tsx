@@ -8,7 +8,7 @@ import { z } from "zod";
 import { branchScope, canAccessBranch } from "@/lib/access";
 import { ADMIN_ROLES, requireUser } from "@/lib/auth";
 import { getStudentDetail, listBatchChoices, listFeePlans } from "@/lib/queries";
-import { parentsInOtherBranches } from "@/lib/student";
+import { parentsInOtherBranches } from "@/lib/domain/student";
 import { formatDate, formatDateTime, formatINR, formatTime, titleCase, todayIST } from "@/lib/format";
 import { confirmParent, removeFromBatch, removeParent, setClassMode } from "../actions";
 import { Card, CardHeader, StatCard } from "@/components/ui/card";

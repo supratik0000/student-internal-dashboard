@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmForm } from "@/components/ui/confirm-form";
 import { Field, FormMessage, Input, Select } from "@/components/ui/form";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { createTest, deleteTest, saveMarks, updateTest } from "./actions";
+import { createTest, deleteTest, saveMarks, updateTest } from "@/app/actions/academics";
 
 type TestValues = {
   id: string;

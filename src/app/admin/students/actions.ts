@@ -7,8 +7,8 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { assertStudentAccess, branchScope, canAccessBranch } from "@/lib/access";
 import { requireAdmin, type CurrentUser } from "@/lib/auth";
-import type { Tx } from "@/lib/codes";
-import { activateStudent, enrollWithPlan } from "@/lib/enrollment";
+import type { Tx } from "@/lib/domain/codes";
+import { activateStudent, enrollWithPlan } from "@/lib/domain/enrollment";
 import { deleteUpload } from "@/lib/files";
 import { todayIST } from "@/lib/format";
 import { hashPassword } from "@/lib/password";
@@ -24,7 +24,7 @@ import {
   storeStudentFiles,
   StudentError,
   unlinkParent,
-} from "@/lib/student";
+} from "@/lib/domain/student";
 import {
   fieldErrors,
   formFields,

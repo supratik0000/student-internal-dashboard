@@ -1,7 +1,7 @@
 import "server-only";
 import { and, count, eq } from "drizzle-orm";
 import { schema as s } from "@/db";
-import { addMonths, nextStudentCode, shareDiscount, splitAmount, type Tx } from "@/lib/codes";
+import { addMonths, nextStudentCode, shareDiscount, splitAmount, type Tx } from "@/lib/domain/codes";
 import { formatINR } from "@/lib/format";
 
 // Thrown for anything the admin can fix. The message is safe to show on screen.

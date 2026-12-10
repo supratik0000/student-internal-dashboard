@@ -7,7 +7,7 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { canAccessBranch } from "@/lib/access";
 import { requireAdmin } from "@/lib/auth";
-import type { Tx } from "@/lib/codes";
+import type { Tx } from "@/lib/domain/codes";
 import { canReachStudent } from "@/lib/data/jobs";
 import { deleteUpload, saveUpload, UploadError } from "@/lib/files";
 import { todayIST } from "@/lib/format";

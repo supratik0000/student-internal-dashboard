@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { todayIST } from "@/lib/format";
-import { requireOnboardedStudent } from "@/lib/student";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 import { AttendanceHistory } from "@/components/academics/attendance-history";
 import { monthParam } from "@/components/academics/helpers";
 import { PageHeader, PageSkeleton } from "@/components/ui/misc";

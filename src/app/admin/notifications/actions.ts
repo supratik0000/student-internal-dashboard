@@ -2,14 +2,14 @@
 
 import { refresh } from "next/cache";
 import { branchScope } from "@/lib/access";
-import { requireAdmin, requireUser } from "@/lib/auth";
+import { requireAdmin, requireSuperAdmin } from "@/lib/auth";
 import { describeRun, runJobs } from "@/lib/jobs";
 import { requeueFailed, sendQueued } from "@/lib/notifications";
 import { uuid, type FormState } from "@/lib/validation";
 
 // Late fees and the queue cover every branch, so this is for the main admin only.
 export async function runNow(): Promise<FormState> {
-  await requireUser(["super_admin"]);
+  await requireSuperAdmin();
   const run = await runJobs();
   if (!run) return { ok: false, message: "A run is already going. Try again in a minute." };
   refresh();

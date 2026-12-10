@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { branchScope } from "@/lib/access";
 import { requireAdmin } from "@/lib/auth";
-import { addDays } from "@/lib/codes";
+import { addDays } from "@/lib/domain/codes";
 import { todayIST } from "@/lib/format";
 import { listBatchChoices } from "@/lib/queries";
 import { Button, buttonClass } from "@/components/ui/button";

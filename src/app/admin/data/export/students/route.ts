@@ -2,7 +2,7 @@ import { asc, eq, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { branchScope } from "@/lib/access";
 import { requireAdmin } from "@/lib/auth";
-import { addTable, excelDate, excelResponse, newWorkbook } from "@/lib/excel";
+import { addTable, excelDate, excelResponse, newWorkbook } from "@/lib/domain/excel";
 import { titleCase, todayIST } from "@/lib/format";
 
 export async function GET() {
