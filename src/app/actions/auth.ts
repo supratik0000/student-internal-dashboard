@@ -18,7 +18,7 @@ import {
   takeAttempt,
 } from "@/lib/auth";
 import { dummyPasswordCheck, hashPassword, verifyPassword } from "@/lib/password";
-import { checkResetCode, CODE_MINUTES, codeChannels, requestPasswordReset, type CodeChannel } from "@/lib/password-reset";
+import { checkResetCode, CODE_MINUTES, codeChannels, requestPasswordReset, type CodeChannel } from "@/lib/domain/password-reset";
 import { fieldErrors, formFields, optionalUuid, phoneSchema, submittedValues, type FormState } from "@/lib/validation";
 
 const TOO_MANY_TRIES = `Too many wrong passwords. Please wait up to ${LOGIN_LIMIT.minutes} minutes and try again, or ask the centre to reset your password.`;

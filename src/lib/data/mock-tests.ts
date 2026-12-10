@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, count, desc, eq, getTableColumns, inArray, isNull, isNotNull, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db, schema as s } from "@/db";
-import type { Tx } from "@/lib/codes";
+import type { Tx } from "@/lib/domain/codes";
 import { assignChecker } from "@/lib/data/paper-checking";
 
 // Callers must check the user's role before calling these.

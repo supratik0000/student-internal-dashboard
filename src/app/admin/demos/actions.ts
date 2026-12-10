@@ -7,7 +7,7 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { assertStudentAccess } from "@/lib/access";
 import { requireAdmin, type CurrentUser } from "@/lib/auth";
-import { errorState, syncDemoStatus } from "@/lib/student";
+import { errorState, syncDemoStatus } from "@/lib/domain/student";
 import { fieldErrors, formFields, optionalText, optionalUuid, submittedValues, uuid, type FormState } from "@/lib/validation";
 
 // The demo's student, once this admin is known to have access to them.

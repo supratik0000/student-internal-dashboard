@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "@/db";
 import { closeExpiredSittings } from "@/lib/data/mock-tests";
-import { applyLateFees } from "@/lib/fees";
+import { applyLateFees } from "@/lib/domain/fees";
 import { enqueueFeeReminders, sendQueued, type SendResult } from "@/lib/notifications";
 
 const HOUR_MS = 60 * 60 * 1000;

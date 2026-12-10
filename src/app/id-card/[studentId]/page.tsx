@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { ADMIN_ROLES, requireUser, type Role } from "@/lib/auth";
-import { canViewCard, getIdCard } from "@/lib/id-card";
+import { canViewCard, getIdCard } from "@/lib/domain/id-card";
 import { IdCard } from "@/components/documents/id-card";
 import { PrintShell, PrintSkeleton } from "@/components/documents/print-shell";
 import { Card } from "@/components/ui/card";

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { z } from "zod";
-import { requireUser } from "@/lib/auth";
+import { requireSuperAdmin } from "@/lib/auth";
 import { formatDateTime, titleCase, todayIST } from "@/lib/format";
 import { listBatches, listBranches } from "@/lib/queries";
 import { AccountActiveForm } from "@/components/account/account-active-form";
@@ -13,7 +13,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { LinkButton } from "@/components/ui/button";
 import { DescriptionList, EmptyState, PageSkeleton } from "@/components/ui/misc";
-import { getStaff } from "../data";
+import { getStaff } from "@/lib/data/staff";
 import { StaffForm } from "../forms";
 
 export const metadata: Metadata = { title: "Staff member" };
@@ -27,7 +27,7 @@ export default function StaffMemberPage(props: PageProps<"/admin/staff/[id]">) {
 }
 
 async function StaffMember({ params }: { params: PageProps<"/admin/staff/[id]">["params"] }) {
-  const admin = await requireUser(["super_admin"]);
+  const admin = await requireSuperAdmin();
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
 

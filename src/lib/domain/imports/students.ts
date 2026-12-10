@@ -5,8 +5,8 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { branchScope } from "@/lib/access";
 import type { CurrentUser } from "@/lib/auth";
-import { nextStudentCode, type Tx } from "@/lib/codes";
-import { enrollWithPlan } from "@/lib/enrollment";
+import { nextStudentCode, type Tx } from "@/lib/domain/codes";
+import { enrollWithPlan } from "@/lib/domain/enrollment";
 import {
   addTable,
   cellDate,
@@ -16,12 +16,12 @@ import {
   newWorkbook,
   type ImportColumn,
   type SheetRow,
-} from "@/lib/excel";
+} from "@/lib/domain/excel";
 import { formatDate, todayIST } from "@/lib/format";
 import { hashPassword } from "@/lib/password";
-import { errorState, linkParent, optionalPincode } from "@/lib/student";
+import { errorState, linkParent, optionalPincode } from "@/lib/domain/student";
 import { normalizePhone, optionalEmail, phoneSchema } from "@/lib/validation";
-import type { Checked, ImportResult, NewLogin, RowNote } from "./import-types";
+import type { Checked, ImportResult, NewLogin, RowNote } from "@/lib/domain/imports/types";
 
 export const STUDENT_SHEET = "Students";
 

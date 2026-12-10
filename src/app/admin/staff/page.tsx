@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { requireSuperAdmin } from "@/lib/auth";
 import { formatDate, titleCase } from "@/lib/format";
 import { PAGE_SIZE, pageOffset, parsePage } from "@/lib/pagination";
 import { Card } from "@/components/ui/card";
@@ -12,7 +12,7 @@ import { EmptyState, PageHeader, PageSkeleton } from "@/components/ui/misc";
 import { Pagination } from "@/components/ui/pagination";
 import { Table, TBody, Td, Th, Tr } from "@/components/ui/table";
 import { TabLinks } from "@/components/ui/tabs";
-import { isStaffRole, listStaff } from "./data";
+import { isStaffRole, listStaff } from "@/lib/data/staff";
 
 export const metadata: Metadata = { title: "Staff" };
 
@@ -45,7 +45,7 @@ const TABS = [
 ];
 
 async function Staff({ searchParams }: { searchParams: PageProps<"/admin/staff">["searchParams"] }) {
-  await requireUser(["super_admin"]);
+  await requireSuperAdmin();
   const sp = await searchParams;
   const roleParam = param(sp.role);
   const role = roleParam && isStaffRole(roleParam) ? roleParam : undefined;

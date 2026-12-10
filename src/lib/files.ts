@@ -4,6 +4,7 @@ import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { eq, inArray } from "drizzle-orm";
 import { db, schema as s } from "@/db";
+import { uploadDirSetting } from "@/lib/env";
 
 export type FileKind = (typeof s.fileKind.enumValues)[number];
 
@@ -48,7 +49,7 @@ const EXTENSIONS: Record<string, string> = {
 // Uploads live outside the app's code. The turbopackIgnore comments in the paths below stop
 // the build from copying the whole project into the server output to cover these paths.
 function uploadRoot() {
-  return process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads");
+  return uploadDirSetting() ?? path.join(process.cwd(), "uploads");
 }
 
 // Works out the real type from the file's first bytes, so a renamed file can't pass.

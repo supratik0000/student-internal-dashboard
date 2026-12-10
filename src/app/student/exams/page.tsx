@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CalendarClock, Camera, CheckCircle2, ClipboardCheck, Clock, Hourglass, Lock, PenLine, PlayCircle, Trophy } from "lucide-react";
 import { listStudentMockTests, type MockState } from "@/lib/data/mock-tests";
 import { formatDateTime } from "@/lib/format";
-import { requireOnboardedStudent } from "@/lib/student";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 import { startMockTest } from "./actions";
 import { WebcamStartButton } from "@/components/exam/webcam";
 import { Card } from "@/components/ui/card";

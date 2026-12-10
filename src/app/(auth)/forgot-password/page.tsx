@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import { codeChannels } from "@/lib/password-reset";
+import { codeChannels } from "@/lib/domain/password-reset";
 import { Skeleton } from "@/components/ui/misc";
 import { CentrePhones } from "../centre-phones";
 import { ForgotPasswordForm } from "./forgot-password-form";

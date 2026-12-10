@@ -2,13 +2,13 @@ import Link from "next/link";
 import { getAttendanceForDay, getMonthlyRegister, listAttendanceRoster, type listBatches } from "@/lib/queries";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
-import { ActionButton } from "@/app/admin/courses/action-button";
+import { ActionButton } from "@/components/ui/action-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/form";
 import { EmptyState } from "@/components/ui/misc";
 import { Table, TBody, Tr } from "@/components/ui/table";
-import { clearAttendanceDay } from "./actions";
+import { clearAttendanceDay } from "@/app/actions/academics";
 import { AttendanceForm } from "./attendance-form";
 import { attendedPercent, batchLabel, monthDays, monthLabel, monthRange, shiftMonth } from "./helpers";
 

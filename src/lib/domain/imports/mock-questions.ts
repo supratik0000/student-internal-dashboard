@@ -1,4 +1,4 @@
-import type { ImportColumn } from "@/lib/excel";
+import type { ImportColumn } from "@/lib/domain/excel";
 
 export const MOCK_SHEET = "Questions";
 

@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import Link from "next/link";
 import { Mail, MailCheck, MessageCircle, MessageSquareText, type LucideIcon } from "lucide-react";
 import { resetWithCode, sendResetCode } from "@/app/actions/auth";
-import type { CodeChannel } from "@/lib/password-reset";
+import type { CodeChannel } from "@/lib/domain/password-reset";
 import { cn } from "@/lib/cn";
 import { Field, FormMessage, Input } from "@/components/ui/form";
 import { SubmitButton } from "@/components/ui/submit-button";

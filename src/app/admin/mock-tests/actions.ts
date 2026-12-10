@@ -6,15 +6,12 @@ import { and, count, eq, isNotNull, isNull, max } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { canAccessBranch } from "@/lib/access";
-import { ADMIN_ROLES, requireUser } from "@/lib/auth";
+import { requireAdmin, requireSuperAdmin } from "@/lib/auth";
 import { eligibleCheckers } from "@/lib/data/paper-checking";
-import { cellText, ExcelError, readImportSheet } from "@/lib/excel";
+import { cellText, ExcelError, readImportSheet } from "@/lib/domain/excel";
 import { deleteUpload, deleteUploadsById, fileIdFromUrl, saveUpload, UploadError } from "@/lib/files";
 import { fieldErrors, formFields, optionalUuid, submittedValues, uuid, type FormState } from "@/lib/validation";
-import { MOCK_COLUMNS, MOCK_SHEET } from "./columns";
-
-// Tests reach students across branches, so only the main admin sets them, as with courses.
-const requireSuperAdmin = () => requireUser(["super_admin"]);
+import { MOCK_COLUMNS, MOCK_SHEET } from "@/lib/domain/imports/mock-questions";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 const blank = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
@@ -340,7 +337,7 @@ export async function removeQuestionPaper(_prev: FormState, formData: FormData):
 // Moves a waiting paper to another checker, for example when one is away. A branch admin
 // can move papers of their own branch's students.
 export async function moveTestPaper(_prev: FormState, formData: FormData): Promise<FormState> {
-  const admin = await requireUser(ADMIN_ROLES);
+  const admin = await requireAdmin();
   const parsed = z.object({ attemptId: uuid, checkerId: uuid }).safeParse(formFields(formData));
   if (!parsed.success) return { ok: false, message: "Choose who should check it." };
   const { attemptId, checkerId } = parsed.data;
@@ -352,7 +349,7 @@ export async function moveTestPaper(_prev: FormState, formData: FormData): Promi
     .limit(1);
   if (!paper || !canAccessBranch(admin, paper.branchId)) return { ok: false, message: "This paper is already checked or can't be moved." };
   if (paper.checkerId === checkerId) return { ok: true };
-  const allowed = await eligibleCheckers(db, attemptId);
+  const allowed = await eligibleCheckers(attemptId);
   if (!allowed.some((c) => c.id === checkerId)) return { ok: false, message: "That person can't check this student's paper." };
   await db.update(s.mockAttempts).set({ checkerId, assignedAt: new Date() }).where(and(eq(s.mockAttempts.id, attemptId), isNull(s.mockAttempts.checkedAt)));
   refresh();

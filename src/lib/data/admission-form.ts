@@ -3,7 +3,7 @@ import { and, desc, eq, ne } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import type { AdmissionFormData } from "@/components/documents/admission-form";
 import { formatTime } from "@/lib/format";
-import { getDocumentCentre, imageSrc } from "@/lib/id-card";
+import { getDocumentCentre, imageSrc } from "@/lib/domain/id-card";
 import { getCurrentSession } from "@/lib/queries";
 
 // Callers must check the user's role with requireUser() before calling this.

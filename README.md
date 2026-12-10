@@ -101,10 +101,15 @@ Fee reminders, absence alerts and job alerts go in a queue. Nothing is sent unti
 
 ```
 src/
-  app/            routes: (auth) · account · admin · student · teacher · parent · receipt · id-card · verify
-  components/     ui/ · shell/ · fees/ · academics/ · documents/ · account/
+  app/            pages: (auth) · account · admin · teacher · student · parent · receipt · id-card · admission-form · verify
+                  actions/ holds Server Actions shared by several roles
+  components/     ui/ · shell/ · academics/ · checking/ · exam/ · fees/ · documents/ · account/
   db/             schema.ts (all tables) · index.ts (connection)
-  lib/            auth, data/ queries, fees, files, notifications, hourly jobs, Excel, ID cards
-scripts/          seed.ts, reset.ts, backup.ts
+  lib/            auth.ts and access.ts (who can do what) · env.ts (.env settings)
+                  data/ (reads) · domain/ (rules, saving, Excel imports) · notifications/ · jobs.ts
+scripts/          npm run db:* scripts
 drizzle/          SQL migrations
+docs/             ARCHITECTURE.md · Checklist_Status.txt
 ```
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains where new code goes. Before building, run `npm run check` (typecheck and lint).

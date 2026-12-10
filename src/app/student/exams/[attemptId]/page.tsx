@@ -7,7 +7,7 @@ import { CheckCircle2, ChevronLeft, CircleMinus, FileText, Hourglass, Medal, XCi
 import { z } from "zod";
 import { attemptRank, getStudentAttempt, listAttemptFiles, listMockQuestions, type MockAttempt, type MockQuestion, type MockTest } from "@/lib/data/mock-tests";
 import { formatDateTime } from "@/lib/format";
-import { requireOnboardedStudent } from "@/lib/student";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 import { cn } from "@/lib/cn";
 import { Card, CardHeader, StatCard } from "@/components/ui/card";
 import { PageSkeleton } from "@/components/ui/misc";

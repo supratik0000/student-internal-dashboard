@@ -6,7 +6,7 @@ import { ConfirmForm } from "@/components/ui/confirm-form";
 import { Field, FormMessage, Input, Select, Textarea } from "@/components/ui/form";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { useResetOnSuccess } from "@/components/ui/use-reset-on-success";
-import { createMaterial, deleteMaterial, updateMaterial } from "./actions";
+import { createMaterial, deleteMaterial, updateMaterial } from "@/app/actions/academics";
 
 // Checked here too, because a much larger file would be refused before it reached the action.
 const MAX_FILE_BYTES = 10 * 1024 * 1024;

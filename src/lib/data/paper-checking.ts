@@ -1,7 +1,7 @@
 import "server-only";
 import { and, asc, count, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
-import type { Tx } from "@/lib/codes";
+import type { Tx } from "@/lib/domain/codes";
 
 // Written test papers are shared out automatically: each submitted paper goes to the one
 // checker with the fewest papers waiting, and only that checker sees it until it is marked.
@@ -13,7 +13,7 @@ export const CHECKER_ROLES = ["super_admin", "branch_admin", "teacher"] as const
 export type Checker = { id: string; name: string; role: "super_admin" | "branch_admin" | "teacher"; pending: number };
 
 // Everyone who may check this sitting's paper, least busy first.
-export async function eligibleCheckers(tx: Tx | typeof db, attemptId: string): Promise<Checker[]> {
+export async function eligibleCheckers(attemptId: string, tx: Tx | typeof db = db): Promise<Checker[]> {
   const { rows } = await tx.execute<Checker & { for_test: number }>(sql`
     select u.id, u.name, u.role::text as role,
       (select count(*)::int from mock_attempts p where p.checker_id = u.id and p.checked_at is null and p.submitted_at is not null) as pending,
@@ -44,7 +44,7 @@ export async function eligibleCheckers(tx: Tx | typeof db, attemptId: string): P
 // so two submitted together can't both land on the same "least busy" checker.
 export async function assignChecker(tx: Tx, attemptId: string, skipUserId?: string) {
   await tx.execute(sql`select pg_advisory_xact_lock(hashtext('mock-paper-checking'))`);
-  const pick = (await eligibleCheckers(tx, attemptId)).find((c) => c.id !== skipUserId);
+  const pick = (await eligibleCheckers(attemptId, tx)).find((c) => c.id !== skipUserId);
   await tx
     .update(s.mockAttempts)
     .set({ checkerId: pick?.id ?? null, assignedAt: pick ? new Date() : null })

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Check, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatDate, titleCase } from "@/lib/format";
-import type { DocumentCentre } from "@/lib/id-card";
+import type { DocumentCentre } from "@/lib/domain/id-card";
 
 // The whole form design lives in this file. To match a sample form, change AdmissionForm; the
 // blank and filled-in pages both render it. With no student, every line is left empty to write on.

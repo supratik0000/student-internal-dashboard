@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { requireOnboardedStudent } from "@/lib/student";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 import { MarksList } from "@/components/academics/marks-list";
 import { PageHeader, PageSkeleton } from "@/components/ui/misc";
 

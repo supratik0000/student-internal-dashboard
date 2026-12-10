@@ -4,7 +4,7 @@ import { refresh, updateTag } from "next/cache";
 import { and, eq, like, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema as s } from "@/db";
-import { requireUser } from "@/lib/auth";
+import { requireSuperAdmin } from "@/lib/auth";
 import { CENTRE_TAG } from "@/lib/data/centre";
 import { deleteUpload, saveUpload, UploadError } from "@/lib/files";
 import {
@@ -18,10 +18,8 @@ import {
   uuid,
   type FormState,
 } from "@/lib/validation";
-import { DAYS } from "@/app/admin/courses/form-helpers";
+import { DAYS } from "@/lib/form-helpers";
 import { REFUND_POLICY_MAX } from "./limits";
-
-const requireSuperAdmin = () => requireUser(["super_admin"]);
 
 const blank = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
 

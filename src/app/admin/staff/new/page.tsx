@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { requireSuperAdmin } from "@/lib/auth";
 import { todayIST } from "@/lib/format";
 import { listBranches } from "@/lib/queries";
 import { PageHeader, PageSkeleton } from "@/components/ui/misc";
@@ -19,7 +19,7 @@ export default function NewStaffPage() {
 }
 
 async function NewStaff() {
-  await requireUser(["super_admin"]);
+  await requireSuperAdmin();
   const branches = await listBranches();
 
   return (

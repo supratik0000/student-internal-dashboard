@@ -5,7 +5,7 @@ import { AdmissionForm } from "@/components/documents/admission-form";
 import { PrintShell, PrintSkeleton } from "@/components/documents/print-shell";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/misc";
-import { getAdmissionForm } from "./data";
+import { getAdmissionForm } from "@/lib/data/admission-form";
 
 export const metadata: Metadata = { title: "Admission form" };
 

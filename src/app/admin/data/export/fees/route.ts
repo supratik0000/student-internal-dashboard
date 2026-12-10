@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { branchScope } from "@/lib/access";
 import { requireAdmin } from "@/lib/auth";
-import { addTable, excelDate, excelResponse, newWorkbook } from "@/lib/excel";
+import { addTable, excelDate, excelResponse, newWorkbook } from "@/lib/domain/excel";
 import { todayIST } from "@/lib/format";
 import { listFeeDues } from "@/lib/queries";
 import { optionalDate } from "@/lib/validation";

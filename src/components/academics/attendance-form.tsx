@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
 import { FormMessage } from "@/components/ui/form";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { saveAttendance } from "./actions";
+import { saveAttendance } from "@/app/actions/academics";
 
 const OPTIONS = [
   { value: "present", label: "Present", on: "peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:ring-emerald-600" },

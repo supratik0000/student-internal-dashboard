@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { and, asc, count, eq, gte, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema as s } from "@/db";
-import { addMonths } from "@/lib/codes";
+import { addMonths } from "@/lib/domain/codes";
 import { deleteUpload } from "@/lib/files";
 import { todayIST } from "@/lib/format";
 import { DEFAULT_DEMO_SEATS, DEFAULT_DEMO_SLOTS, WEEKDAYS } from "@/lib/constants";
@@ -22,7 +22,7 @@ import {
   StudentError,
   syncDemoStatus,
   unlinkParent,
-} from "@/lib/student";
+} from "@/lib/domain/student";
 import {
   fieldErrors,
   formFields,

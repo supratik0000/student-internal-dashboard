@@ -5,7 +5,7 @@ import { z } from "zod";
 import { branchScope } from "@/lib/access";
 import { requireAdmin } from "@/lib/auth";
 import { formatDate, todayIST } from "@/lib/format";
-import { appOrigin, isLocalOrigin, listCardBatches, listCardStudents } from "@/lib/id-card";
+import { appOrigin, isLocalOrigin, listCardBatches, listCardStudents } from "@/lib/domain/id-card";
 import { PAGE_SIZE, parsePage } from "@/lib/pagination";
 import { Badge } from "@/components/ui/badge";
 import { Button, LinkButton } from "@/components/ui/button";

@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getIdCard } from "@/lib/id-card";
-import { requireOnboardedStudent } from "@/lib/student";
+import { getIdCard } from "@/lib/domain/id-card";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 import { IdCard } from "@/components/documents/id-card";
 import { LinkButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

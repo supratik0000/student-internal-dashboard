@@ -7,7 +7,6 @@ import { canAccessBranch } from "@/lib/access";
 import { ADMIN_ROLES, requireUser } from "@/lib/auth";
 import { attemptEndsAt, closeExpiredSittings, listAttemptFiles, listMockQuestions } from "@/lib/data/mock-tests";
 import { eligibleCheckers, getSitting } from "@/lib/data/paper-checking";
-import { db } from "@/db";
 import { formatDateTime } from "@/lib/format";
 import { uuid } from "@/lib/validation";
 import { MovePaperForm } from "../../../forms";
@@ -39,7 +38,7 @@ async function Sitting({ params }: { params: PageProps<"/admin/mock-tests/[id]/s
   const written = test.kind === "written";
   const [files, questions] = await Promise.all([listAttemptFiles(attempt.id), listMockQuestions(test.id)]);
   const waiting = written && attempt.submittedAt && files.pages.length > 0 && !attempt.checkedAt;
-  const checkers = waiting ? await eligibleCheckers(db, attempt.id) : [];
+  const checkers = waiting ? await eligibleCheckers(attempt.id) : [];
   // While a paper waits, only its checker sees it. Once marked, its admins may look too.
   const canSeePaper = attempt.checkerId === user.id || Boolean(attempt.checkedAt);
 

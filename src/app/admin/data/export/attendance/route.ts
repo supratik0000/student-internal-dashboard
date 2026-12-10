@@ -3,7 +3,7 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { branchScope, canAccessBranch } from "@/lib/access";
 import { requireAdmin } from "@/lib/auth";
-import { addTable, excelDate, excelResponse, newWorkbook } from "@/lib/excel";
+import { addTable, excelDate, excelResponse, newWorkbook } from "@/lib/domain/excel";
 import { titleCase, todayIST } from "@/lib/format";
 import { optionalDate, optionalUuid } from "@/lib/validation";
 

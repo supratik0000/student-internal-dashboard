@@ -4,12 +4,12 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { branchScope } from "@/lib/access";
 import type { CurrentUser } from "@/lib/auth";
-import { nextReceiptNo } from "@/lib/codes";
-import { cellDate, cellRupees, cellText, type ImportColumn, type SheetRow } from "@/lib/excel";
+import { nextReceiptNo } from "@/lib/domain/codes";
+import { cellDate, cellRupees, cellText, type ImportColumn, type SheetRow } from "@/lib/domain/excel";
 import { formatDate, formatINR, titleCase, todayIST } from "@/lib/format";
-import { errorState } from "@/lib/student";
+import { errorState } from "@/lib/domain/student";
 import { normalizePhone } from "@/lib/validation";
-import type { Checked, ImportResult, RowNote } from "./import-types";
+import type { Checked, ImportResult, RowNote } from "@/lib/domain/imports/types";
 
 export const FEE_SHEET = "Fee records";
 

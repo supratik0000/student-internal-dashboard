@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CalendarCheck, GraduationCap, Laptop, School, Video, WalletCards } from "lucide-react";
-import { canBookDemo, isEarlyStatus, requireOnboardedStudent } from "@/lib/student";
+import { canBookDemo, isEarlyStatus, requireOnboardedStudent } from "@/lib/domain/student";
 import { getStudentDetail, getVisitDetails, listAnnouncements, listCoursesForSignup, listDemos, listJobNotices, listRecentMarks } from "@/lib/queries";
 import { formatDate, formatDateTime, formatINR, formatTime, greetingIST, todayIST } from "@/lib/format";
 import { cancelDemo, requestAdmission } from "./actions";

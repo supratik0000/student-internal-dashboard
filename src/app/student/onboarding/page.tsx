@@ -2,13 +2,11 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { CalendarCheck, Laptop, School } from "lucide-react";
-import { eq } from "drizzle-orm";
-import { db, schema as s } from "@/db";
-import { requireStudent, signupStep } from "@/lib/student";
-import { getCentre, getVisitDetails, listCoursesForSignup, listDemos } from "@/lib/queries";
+import { requireStudent, signupStep } from "@/lib/domain/student";
+import { getCentre, getSignupContact, getVisitDetails, listCoursesForSignup, listDemos, type StudentRow } from "@/lib/queries";
 import { DEFAULT_DEMO_SLOTS } from "@/lib/constants";
 import { formatDateTime, formatINR, todayIST } from "@/lib/format";
-import { addMonths } from "@/lib/codes";
+import { addMonths } from "@/lib/domain/codes";
 import { cn } from "@/lib/cn";
 import { backToMode, chooseMode, skipDemo } from "@/app/student/actions";
 import { Card } from "@/components/ui/card";
@@ -165,12 +163,11 @@ async function ProfileStep({
 }: {
   studentId: string;
   today: string;
-  student: typeof s.students.$inferSelect;
+  student: StudentRow;
 }) {
-  const [demos, [user], parents, visit, courses] = await Promise.all([
+  const [demos, contact, visit, courses] = await Promise.all([
     listDemos({ studentId, status: "booked" }),
-    db.select({ email: s.users.email }).from(s.users).where(eq(s.users.id, student.userId)),
-    db.select({ id: s.studentParents.parentId }).from(s.studentParents).where(eq(s.studentParents.studentId, studentId)).limit(1),
+    getSignupContact(student),
     getVisitDetails(student.branchId),
     listCoursesForSignup(),
   ]);
@@ -199,12 +196,12 @@ async function ProfileStep({
         <p className="mb-5 mt-1 text-sm text-slate-500">The centre uses this for your admission and ID card.</p>
         <ProfileForm
           onboarding
-          askParent={parents.length === 0}
+          askParent={!contact.hasParent}
           canRequestAdmission
           courses={courses}
           today={today}
           initial={{
-            email: user?.email ?? null,
+            email: contact.email,
             dateOfBirth: student.dateOfBirth,
             gender: student.gender,
             college: student.college,

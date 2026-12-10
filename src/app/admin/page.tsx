@@ -14,7 +14,7 @@ import { LinkButton } from "@/components/ui/button";
 import { payable } from "@/components/fees/fee-table";
 import { PasswordRequests } from "@/components/account/password-requests";
 import { PapersCallout } from "@/components/checking/papers-callout";
-import { listResetRequests } from "@/lib/password-reset";
+import { listResetRequests } from "@/lib/domain/password-reset";
 
 export const metadata: Metadata = { title: "Admin dashboard" };
 

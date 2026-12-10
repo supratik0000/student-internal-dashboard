@@ -5,7 +5,7 @@ import { BookOpen } from "lucide-react";
 import { listBooks, listStudentLoans } from "@/lib/data/library";
 import { formatDate, todayIST } from "@/lib/format";
 import { PAGE_SIZE, parsePage } from "@/lib/pagination";
-import { requireOnboardedStudent } from "@/lib/student";
+import { requireOnboardedStudent } from "@/lib/domain/student";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
