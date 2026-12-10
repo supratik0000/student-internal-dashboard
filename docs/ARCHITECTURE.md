@@ -76,6 +76,14 @@ $env:NEXT_DIST_DIR = ".next-test"; npx next build; Remove-Item Env:NEXT_DIST_DIR
 
 Run the test copy against a separate test database, never the live one.
 
+## Pinned package versions
+
+`package.json` has an `overrides` section that forces newer, patched versions of three packages exceljs uses: `unzipper` 0.12.5, `uuid` 11.1.1, and `glob` 15.0.3 inside `archiver-utils`. exceljs 4.4.0 asks for older versions that have security advisories. The app only uses exceljs's `xlsx.load` and `xlsx.writeBuffer`, which go through JSZip, so those advisories never applied in practice; the overrides just clear the alerts. `exceljs` is also listed in `serverExternalPackages` in `next.config.ts`, because the newer `unzipper` contains optional Amazon S3 code that the bundler would otherwise try to find.
+
+When exceljs releases a new version, remove the overrides, run `npm install` and `npm audit --omit=dev`, and keep only the overrides that are still needed. After any dependency change, test the Excel templates, exports and imports.
+
+`npm audit` still lists 4 moderate issues inside `drizzle-kit` (an old `esbuild` used by its config loader). They only affect esbuild's development web server, which drizzle-kit doesn't use. The offered fix would downgrade drizzle-kit and break `npm run db:migrate`, so leave them until drizzle-kit updates.
+
 ## Still to do
 
 - **Phase 2:** split `db/schema.ts` into one file per area (`drizzle-kit generate` should then report no changes), and split `app/admin/students/actions.ts` (profile, parents, files, status).

@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   cacheComponents: true,
   partialPrefetching: true,
+  // Loaded by Node.js instead of bundled. Its zip reader (unzipper) has optional Amazon S3
+  // code that bundling would try to find; the app never calls it.
+  serverExternalPackages: ["exceljs"],
   experimental: {
     serverActions: { bodySizeLimit: "11mb" },
     proxyClientMaxBodySize: "11mb",
