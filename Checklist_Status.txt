@@ -1,0 +1,210 @@
+STUDENT DASHBOARD - CHECKLIST STATUS AND BUILD PLAN
+Date: 14 November 2026
+
+"Built" means the centre can add and change it from a real screen.
+Sample data does not count as built.
+
+
+============================================================
+UPDATE 26 NOVEMBER 2026
+============================================================
+
+- Next.js upgraded to 16.4.6, which fixes a security problem in 16.4.3.
+- Written (long answer) tests: when creating a mock test, choose
+  "Written answers". Add each question with its marks and, if wanted, a
+  model answer and a question paper file. Students write on paper, then
+  take photos of their pages (or upload files) during the upload time
+  after the writing time. Pages left uploaded are handed in when time
+  runs out.
+- Paper checking: each paper goes by itself to one checker, the admin or
+  batch teacher with the fewest papers waiting. Only that person sees it
+  until it is marked. Teachers and admins have a new "Paper Checking"
+  menu, and a reminder on their dashboard when papers are waiting.
+  Admins can move a waiting paper to someone else.
+- Webcam check: a switch on each test. Students must turn on the camera
+  to start, and it takes a photo about every minute. It needs the app's
+  https address (browsers block the camera on plain http).
+- Tested on a separate test database: 16 of 16 checks passed for written
+  tests, sharing, checking, access rules and the webcam, and all 38 menu
+  pages for admin, teacher, student and parent opened without errors.
+
+
+============================================================
+UPDATE 14 NOVEMBER 2026
+============================================================
+
+- Centre details and logo added from the Google Maps listing:
+  Edutech by Alekhya Shee, CE/31 Rajarhat Main Rd, Jyangra, Kolkata 700059,
+  phones 8420240975 and 8420053119, edutech.alekhya@gmail.com.
+- Branches: Baguiati (the Maps address), Salt Lake (near IEM), Shyambazar,
+  Jadavpur. The last three need their addresses in Settings.
+- 13 courses from the Admissions Open poster, with subjects and fee plans.
+  The FEES AND DURATIONS ARE PLACEHOLDERS. Set the real ones in Courses.
+- 10 demo students (mobiles 9800000101 to 9800000110) showing every
+  feature. Remove them with: npm run db:demo -- --remove
+- Faster app: run.bat now runs the production version.
+- New look: Edutech's blue and orange, a dark side menu, welcome banners,
+  summary boxes with icons, a full home page, and a split login screen.
+- Forgot password: the person picks email, SMS or WhatsApp, gets a 6-digit
+  code, sets a new password and is logged in. The database updates by
+  itself. Until a sending account is added, requests go to the admin
+  dashboard instead.
+- Teachers mark demo classes as attended or not, with a note.
+- Students press "I want to apply" on company jobs; the centre sees who.
+- Demo class times, closed days and seats per time are set in Settings.
+- Session filter on the Students and Fees lists.
+- New students see no side menu until they finish signing up.
+- Mock tests: the centre writes timed multiple-choice tests (typed in one
+  by one, or added from an Excel sheet) for all students, a course or a
+  batch. Students take them under "Mock Tests" with a countdown timer,
+  a question grid, "mark for review" and answers that save as they go.
+  The test submits itself when time runs out. Students then see their
+  score, rank, and the right answers with explanations. Negative marking
+  and shuffled question order are optional. Questions lock once anyone
+  has taken the test, so results stay fair.
+
+
+============================================================
+OVERALL STATUS
+============================================================
+
+Fully built               155 of 172
+Partly built                9
+Needs something from you    8
+
+About 90% of the checklist is fully built.
+
+The earlier list showed 140 items. A second review split some of
+them, which is why the total is now 172.
+
+
+============================================================
+HOW IT WAS TESTED (14 NOVEMBER)
+============================================================
+
+Tested on a separate test copy of the database, so your own data was
+not touched. Email and SMS codes were tested with a pretend mail server
+and a pretend SMS service, because no real accounts are connected yet.
+
+- Every page opened without errors under real logins (all roles, and
+  every demo student login)
+- 78 of 79 tests of saving and actions passed. The one left is the
+  login-lock check timing out inside the test tool. The lock itself was
+  checked separately and works: 5 wrong tries, then even the right
+  password is refused.
+- New features: demo settings, "I want to apply", teachers marking
+  demos, session filters and the hidden sign-up menu: 8 of 8 passed
+- Mock tests: 9 of 9 passed. Making a test by hand and from Excel, a
+  bad Excel file adding nothing, students seeing only their own tests,
+  the right answers never reaching the student's browser before they
+  submit, answers surviving a page reload, correct marking with negative
+  marks, one sitting per student, the test submitting itself at time-up,
+  questions locking, ranking, and branch admins only viewing
+- Password reset codes by email and SMS: a wrong code counts down,
+  5 wrong tries kill the code, a right code saves the new password and
+  logs the person in, and unknown numbers get the same answer
+- Backup restored into a temporary database with matching counts
+- No sideways scrolling at phone width
+
+Not tested yet:
+- Printing on real paper, or scanning a printed card with a phone
+- A real email, SMS or WhatsApp (needs your accounts)
+
+
+============================================================
+BUILD PLAN: 28 STEPS - 24 DONE, 4 LEFT
+============================================================
+
+DONE (24)
+[x]  1. Project setup and database
+[x]  2. Login for all four roles
+[x]  3. Student sign-up: mode, demo or skip, profile, admission request
+[x]  4. Add a student and enroll them with a fee plan
+[x]  5. Offline fee recording with a receipt number
+[x]  6. Attendance marking by teachers
+[x]  7. Dashboards for all four roles, plus run.bat
+[x]  8. Add, edit, disable and list teachers
+[x]  9. Edit screens for students, parents, courses, batches, subjects,
+        fee plans, branches and sessions
+[x] 10. Change or reset passwords
+[x] 11. All the bugs found in the review
+[x] 12. Photo, resume and logo upload
+[x] 13. Fee rules: automatic late fee, discount at enrollment, a real
+        advance plan, custom instalments
+[x] 14. Receipt to view, print and save as PDF
+[x] 15. ID card with QR code and check page
+[x] 16. Admin screens for placements and job notices
+[x] 17. Book library, including issue and return
+[x] 18. Tests and marks entry
+[x] 19. Study material
+[x] 20. Announcements posted by admin
+[x] 21. Attendance reports and day-by-day view
+[x] 22. Excel import and export
+[x] 26. Printable admission form
+[x] 27. Branch admins who see only their own branch
+
+WAITING FOR YOUR ACCOUNTS (3)
+[~] 23. Email reminders: built and queuing, sending needs an email
+        account
+[~] 24. WhatsApp reminders: built and queuing, sending needs a Meta
+        WhatsApp account and 4 approved message templates
+[~] 25. Google Classroom and Meet: links can be added by hand and
+        students see them. Adding students automatically needs your
+        Google account
+
+LEFT (1)
+[ ] 28. Going live: put the app on a hosted server with a web address
+
+
+============================================================
+PARTLY BUILT (9)
+============================================================
+
+Waiting for your accounts
+ 1. Fee reminders by email
+ 2. Fee reminders by WhatsApp
+ 3. Absence alerts by email
+ 4. Absence alerts by WhatsApp
+ 5. Google Classroom: adding students to a class
+ 6. Google Classroom: connecting a batch (link only for now)
+ 7. Google Meet: links are typed in, not created automatically
+
+Your decision needed
+ 8. Monthly plans: all months are created at enrollment, not one
+    each month
+ 9. Students can remove a parent but not edit one after admission
+
+
+============================================================
+WHAT IS NEEDED FROM YOU (8)
+============================================================
+
+1. Your real centre name, address, contacts, logo and GST number
+2. Your current student list
+3. Your current fee records
+4. A sample ID card
+5. Your ID card design, if it differs from the sample
+6. A sample admission form
+7. Email (a Gmail app password is enough), SMS (Fast2SMS) or WhatsApp
+   accounts, for password codes and reminders
+8. Your Google account and approval, for Classroom
+
+
+============================================================
+QUESTIONS FOR YOU
+============================================================
+
+- Do your fees include GST? Receipts show your GST number but do not
+  split out any tax.
+- Do you want to record refunds? Today a refund can only be noted by
+  undoing a payment.
+- Should each batch have more than one teacher, or different timings
+  on different days? Today it is one teacher and one timing.
+- Can two siblings share one mobile number? Today each login needs
+  its own number.
+- Should a new company notice go to every student on WhatsApp? At
+  1000 students that is about 1000 messages each time. Email only
+  would cost nothing.
+- Which days and times should demo classes be offered? Today it is 5
+  fixed times, every day including Sundays, with up to 5 students in
+  each time for a course.

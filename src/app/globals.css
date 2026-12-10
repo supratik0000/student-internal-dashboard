@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Edutech's logo colours. The screens were built with Tailwind's indigo, so the logo's
+   blue takes over those names and every screen follows. The orange of the logo's figure
+   is the accent, and navy is used for the menu and dark panels. */
+@theme {
+  --color-indigo-50: #eef5ff;
+  --color-indigo-100: #d9e9ff;
+  --color-indigo-200: #bbd8ff;
+  --color-indigo-300: #8cc0ff;
+  --color-indigo-400: #569cfb;
+  --color-indigo-500: #2f7cf3;
+  --color-indigo-600: #1b63db;
+  --color-indigo-700: #164fb4;
+  --color-indigo-800: #184493;
+  --color-indigo-900: #193b76;
+  --color-indigo-950: #122549;
+
+  --color-accent-50: #fff8eb;
+  --color-accent-100: #feedc7;
+  --color-accent-200: #fcd98a;
+  --color-accent-300: #fbc04d;
+  --color-accent-400: #f9a923;
+  --color-accent-500: #f39009;
+  --color-accent-600: #d76c04;
+  --color-accent-700: #b24c07;
+
+  --color-navy-700: #163a6e;
+  --color-navy-800: #0f2a52;
+  --color-navy-900: #0b1f3d;
+  --color-navy-950: #071429;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: #f3f6fb;
+  color: #0f172a;
+}
