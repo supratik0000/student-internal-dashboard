@@ -135,9 +135,10 @@ export const requireSuperAdmin = () => requireUser(["super_admin"]);
 export const requireStaff = () => requireUser(["teacher", ...ADMIN_ROLES]);
 
 // Limits kept in the login_attempts table. The key is a mobile number for logins
-// and "ip:<address>" for sign-ups.
+// and "ip:<address>" for sign-ups. Everyone on the centre's Wi-Fi shares one address, so
+// the sign-up limit leaves room for whole classes registering together.
 export const LOGIN_LIMIT = { max: 5, minutes: 15 };
-export const SIGNUP_LIMIT = { max: 5, minutes: 60 };
+export const SIGNUP_LIMIT = { max: 100, minutes: 60 };
 const OLDEST_ATTEMPT_MINUTES = Math.max(LOGIN_LIMIT.minutes, SIGNUP_LIMIT.minutes);
 
 // Uses up one try, or returns false when the limit is reached. A try is counted
