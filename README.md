@@ -19,17 +19,6 @@ npm run db:seed      # sample data (skip if the database already has data)
 npm run dev          # http://localhost:3000
 ```
 
-### Sample logins (after `db:seed`)
-
-| Role    | Mobile     |
-|---------|------------|
-| Admin   | 9000000001 |
-| Teacher | 9000000002 |
-| Student | 9000000003 |
-| Parent  | 9000000004 |
-
-All sample accounts use the password stored as `SEED_DEFAULT_PASSWORD` in `.env`.
-
 ## Settings (`.env`)
 
 | Key | What it is |
@@ -38,7 +27,8 @@ All sample accounts use the password stored as `SEED_DEFAULT_PASSWORD` in `.env`
 | `POSTGRES_PASSWORD` | Password of the local `postgres` user |
 | `APP_SECRET` | Secret for signing ID-card QR codes |
 | `APP_URL` | The app's public web address, such as `https://yourcentre.in`. QR codes on ID cards point here, so set it before printing cards |
-| `SEED_DEFAULT_PASSWORD` | Password given to sample accounts by `db:seed` |
+| `SEED_DEFAULT_PASSWORD` | Password for the made-up accounts from `db:seed` and `db:demo`. Change those accounts' passwords before the app goes online |
+| `SEED_PHONE_PREFIX`, `DEMO_PHONE_PREFIX` | First 7 digits of the made-up accounts' mobile numbers. The scripts print the full numbers when they finish |
 
 `.env` is git-ignored. Never commit or share it.
 

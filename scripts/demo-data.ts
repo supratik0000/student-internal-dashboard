@@ -3,7 +3,7 @@
 //   npm run db:demo              add the demo students
 //   npm run db:demo -- --remove  remove everything this script added
 //
-// Demo students use mobiles 9800000101 to 9800000110 and parents 9800000201 to 9800000209.
+// Their mobiles are DEMO_PHONE_PREFIX from .env plus 101 to 110, and 201 to 209 for parents.
 // Their password is SEED_DEFAULT_PASSWORD from .env, like the sample accounts.
 import { copyFile, mkdir, stat, unlink } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
@@ -11,11 +11,13 @@ import path from "node:path";
 import { and, eq, inArray, like, or, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { hashPassword } from "@/lib/password";
+import { samplePhones } from "./sample-phones";
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
-const STUDENT_PHONES = "98000001%";
-const PARENT_PHONES = "98000002%";
+const demoPhone = samplePhones("DEMO_PHONE_PREFIX");
+const STUDENT_PHONES = `${demoPhone(100).slice(0, -2)}%`;
+const PARENT_PHONES = `${demoPhone(200).slice(0, -2)}%`;
 const ASSETS = path.join(process.cwd(), "scripts", "assets");
 const UPLOADS = process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads");
 
@@ -412,7 +414,7 @@ async function add() {
     // Students, their enrollments, fees and attendance
     const ids: Record<string, { studentId: string; userId: string }> = {};
     for (const [i, d] of STUDENTS.entries()) {
-      const phone = `98000001${String(i + 1).padStart(2, "0")}`;
+      const phone = demoPhone(101 + i);
       const [user] = await tx
         .insert(s.users)
         .values({ name: d.name, phone, email: `demo.student${i + 1}@example.com`, passwordHash, role: "student", branchId: branchId(d.branch) })
@@ -496,18 +498,18 @@ async function add() {
     const [p1u, p3u] = await tx
       .insert(s.users)
       .values([
-        { name: "Pradip Chatterjee", phone: "9800000201", email: "demo.parent1@example.com", passwordHash, role: "parent" as const },
-        { name: "Sujata Ghosh", phone: "9800000203", email: "demo.parent3@example.com", passwordHash, role: "parent" as const },
+        { name: "Pradip Chatterjee", phone: demoPhone(201), email: "demo.parent1@example.com", passwordHash, role: "parent" as const },
+        { name: "Sujata Ghosh", phone: demoPhone(203), email: "demo.parent3@example.com", passwordHash, role: "parent" as const },
       ])
       .returning({ id: s.users.id });
     const parents = await tx
       .insert(s.parents)
       .values([
-        { userId: p1u.id, name: "Pradip Chatterjee", phone: "9800000201", email: "demo.parent1@example.com" },
-        { name: "Mita Banerjee", phone: "9800000202", email: "demo.parent2@example.com" },
-        { userId: p3u.id, name: "Sujata Ghosh", phone: "9800000203", email: "demo.parent3@example.com" },
-        { name: "Tapas Saha", phone: "9800000204" },
-        { name: "Gautam Mukherjee", phone: "9800000205" },
+        { userId: p1u.id, name: "Pradip Chatterjee", phone: demoPhone(201), email: "demo.parent1@example.com" },
+        { name: "Mita Banerjee", phone: demoPhone(202), email: "demo.parent2@example.com" },
+        { userId: p3u.id, name: "Sujata Ghosh", phone: demoPhone(203), email: "demo.parent3@example.com" },
+        { name: "Tapas Saha", phone: demoPhone(204) },
+        { name: "Gautam Mukherjee", phone: demoPhone(205) },
       ])
       .returning({ id: s.parents.id });
     await tx.insert(s.studentParents).values([
@@ -595,8 +597,8 @@ async function add() {
     ]);
   });
 
-  console.log("Added 10 demo students: mobiles 9800000101 to 9800000110.");
-  console.log("Parent logins: 9800000201 (one child, plus a link waiting for confirmation) and 9800000203 (two children).");
+  console.log(`Added 10 demo students: mobiles ${demoPhone(101)} to ${demoPhone(110)}.`);
+  console.log(`Parent logins: ${demoPhone(201)} (one child, plus a link waiting for confirmation) and ${demoPhone(203)} (two children).`);
   console.log("Password: the SEED_DEFAULT_PASSWORD value in .env.");
 }
 

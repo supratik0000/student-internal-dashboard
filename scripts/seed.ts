@@ -3,9 +3,11 @@
 import { sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { hashPassword } from "@/lib/password";
+import { samplePhones } from "./sample-phones";
 
 const password = process.env.SEED_DEFAULT_PASSWORD;
 if (!password) throw new Error("SEED_DEFAULT_PASSWORD is missing from .env");
+const samplePhone = samplePhones("SEED_PHONE_PREFIX");
 
 function isoDate(d: Date) {
   return d.toISOString().slice(0, 10);
@@ -31,7 +33,7 @@ async function main() {
     .values({
       name: "Your Centre Name",
       address: "Change this in Settings",
-      phone: "9000000000",
+      phone: samplePhone(0),
       email: "info@example.com",
       lateFeeAmount: 100,
       lateFeeGraceDays: 5,
@@ -64,7 +66,7 @@ async function main() {
     .insert(s.users)
     .values({
       name: "Centre Admin",
-      phone: "9000000001",
+      phone: samplePhone(1),
       email: "admin@example.com",
       passwordHash,
       role: "super_admin",
@@ -74,8 +76,8 @@ async function main() {
   const teacherUsers = await db
     .insert(s.users)
     .values([
-      { name: "Anita Sen", phone: "9000000002", passwordHash, role: "teacher" as const, branchId: branch.id },
-      { name: "Rakesh Gupta", phone: "9000000005", passwordHash, role: "teacher" as const, branchId: branch.id },
+      { name: "Anita Sen", phone: samplePhone(2), passwordHash, role: "teacher" as const, branchId: branch.id },
+      { name: "Rakesh Gupta", phone: samplePhone(5), passwordHash, role: "teacher" as const, branchId: branch.id },
     ])
     .returning();
   const teacherRows = await db
@@ -148,15 +150,15 @@ async function main() {
 
   // --- Students, parents, enrollments, fees ---
   const studentSeed = [
-    { name: "Rahul Das", phone: "9000000003", batch: 0, mode: "offline", status: "active", college: "Jadavpur University" },
-    { name: "Priya Sharma", phone: "9000000011", batch: 1, mode: "online", status: "active", college: "St. Xavier's College" },
-    { name: "Arjun Roy", phone: "9000000012", batch: 0, mode: "offline", status: "active", college: "Heritage Institute" },
-    { name: "Sneha Paul", phone: "9000000013", batch: 2, mode: "offline", status: "active", college: "Calcutta University" },
-    { name: "Imran Khan", phone: "9000000014", batch: 3, mode: "offline", status: "active", college: "Asutosh College" },
-    { name: "Moumita Ghosh", phone: "9000000015", batch: 3, mode: "offline", status: "active", college: "Bethune College" },
-    { name: "Vikram Singh", phone: "9000000016", batch: 1, mode: "online", status: "active", college: "Techno India" },
-    { name: "Ananya Bose", phone: "9000000017", batch: null, mode: "online", status: "demo_booked", college: null },
-    { name: "Sourav Mondal", phone: "9000000018", batch: null, mode: "offline", status: "lead", college: null },
+    { name: "Rahul Das", phone: samplePhone(3), batch: 0, mode: "offline", status: "active", college: "Jadavpur University" },
+    { name: "Priya Sharma", phone: samplePhone(11), batch: 1, mode: "online", status: "active", college: "St. Xavier's College" },
+    { name: "Arjun Roy", phone: samplePhone(12), batch: 0, mode: "offline", status: "active", college: "Heritage Institute" },
+    { name: "Sneha Paul", phone: samplePhone(13), batch: 2, mode: "offline", status: "active", college: "Calcutta University" },
+    { name: "Imran Khan", phone: samplePhone(14), batch: 3, mode: "offline", status: "active", college: "Asutosh College" },
+    { name: "Moumita Ghosh", phone: samplePhone(15), batch: 3, mode: "offline", status: "active", college: "Bethune College" },
+    { name: "Vikram Singh", phone: samplePhone(16), batch: 1, mode: "online", status: "active", college: "Techno India" },
+    { name: "Ananya Bose", phone: samplePhone(17), batch: null, mode: "online", status: "demo_booked", college: null },
+    { name: "Sourav Mondal", phone: samplePhone(18), batch: null, mode: "offline", status: "lead", college: null },
   ] as const;
 
   const studentIds: string[] = [];
@@ -222,11 +224,11 @@ async function main() {
   // Parent login for Rahul (first student)
   const [parentUser] = await db
     .insert(s.users)
-    .values({ name: "Subrata Das", phone: "9000000004", passwordHash, role: "parent" })
+    .values({ name: "Subrata Das", phone: samplePhone(4), passwordHash, role: "parent" })
     .returning();
   const [parent] = await db
     .insert(s.parents)
-    .values({ userId: parentUser.id, name: "Subrata Das", phone: "9000000004", email: "parent@example.com" })
+    .values({ userId: parentUser.id, name: "Subrata Das", phone: samplePhone(4), email: "parent@example.com" })
     .returning();
   await db.insert(s.studentParents).values({ studentId: studentIds[0], parentId: parent.id, relation: "Father" });
 
@@ -308,7 +310,7 @@ async function main() {
 
   const [{ count }] = await db.execute<{ count: string }>(sql`select count(*)::text as count from users`).then((r) => r.rows);
   console.log(`Seed complete: ${count} users, ${studentIds.length} students.`);
-  console.log("Sample logins (phone): admin 9000000001, teacher 9000000002, student 9000000003, parent 9000000004.");
+  console.log(`Sample logins (phone): admin ${samplePhone(1)}, teacher ${samplePhone(2)}, student ${samplePhone(3)}, parent ${samplePhone(4)}.`);
   console.log("Password: the SEED_DEFAULT_PASSWORD value in .env");
 }
 

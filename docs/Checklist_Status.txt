@@ -40,8 +40,7 @@ UPDATE 14 NOVEMBER 2026
   Jadavpur. The last three need their addresses in Settings.
 - 13 courses from the Admissions Open poster, with subjects and fee plans.
   The FEES AND DURATIONS ARE PLACEHOLDERS. Set the real ones in Courses.
-- 10 demo students (mobiles 9800000101 to 9800000110) showing every
-  feature. Remove them with: npm run db:demo -- --remove
+- 10 demo students showing every feature. Remove them with: npm run db:demo -- --remove
 - Faster app: run.bat now runs the production version.
 - New look: Edutech's blue and orange, a dark side menu, welcome banners,
   summary boxes with icons, a full home page, and a split login screen.
